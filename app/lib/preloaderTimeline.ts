@@ -1,5 +1,5 @@
 import { gsap } from "@/app/lib/gsap";
-import { Z_MARK_WIDTH } from "@/app/lib/lineGeometry";
+import { Z_BAR_HEIGHT, Z_MARK_WIDTH } from "@/app/lib/lineGeometry";
 
 interface PreloaderElements {
   container: HTMLElement;
@@ -94,6 +94,7 @@ export function createPreloaderTimeline(
       loaderOverlay,
       {
         width: Z_MARK_WIDTH,
+        height: Z_BAR_HEIGHT,
         duration: 0.8,
         ease: "power3.inOut",
       },

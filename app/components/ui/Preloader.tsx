@@ -4,7 +4,7 @@ import { useGSAP } from "@gsap/react";
 import { useRef, useState } from "react";
 import { createPreloaderTimeline } from "@/app/lib/preloaderTimeline";
 import {
-  Z_BAR_HEIGHT,
+  LOADING_BAR_HEIGHT,
   Z_MARK_HEIGHT,
   Z_MARK_WIDTH,
   Z_POLYGONS,
@@ -255,7 +255,7 @@ export default function Preloader() {
                 left: "50%",
                 transform: "translateX(-50%)",
                 width: "100vw",
-                height: Z_BAR_HEIGHT,
+                height: LOADING_BAR_HEIGHT,
               }}
             >
               <span
