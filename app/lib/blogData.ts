@@ -2,6 +2,7 @@ import { WP_BLOG_POSTS } from './wpBlogPosts'
 import { FESTIVE_BLOG_POSTS } from './festiveBlogPosts'
 import { OCTOBER_BLOG_POSTS } from './octoberBlogPosts'
 import { NOVEMBER_BLOG_POSTS } from './novemberBlogPosts'
+import { DECEMBER_BLOG_POSTS } from './decemberBlogPosts'
 
 export type BlogBlock =
   | { type: 'paragraph'; text: string }
@@ -24,7 +25,7 @@ export interface BlogPost {
 }
 
 export function getAllBlogPosts(): BlogPost[] {
-  return [...NOVEMBER_BLOG_POSTS, ...OCTOBER_BLOG_POSTS, ...FESTIVE_BLOG_POSTS, ...WP_BLOG_POSTS].sort(
+  return [...DECEMBER_BLOG_POSTS, ...NOVEMBER_BLOG_POSTS, ...OCTOBER_BLOG_POSTS, ...FESTIVE_BLOG_POSTS, ...WP_BLOG_POSTS].sort(
     (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
   )
 }
