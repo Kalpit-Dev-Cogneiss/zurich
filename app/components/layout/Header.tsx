@@ -1,9 +1,12 @@
 'use client'
 import { useState, useEffect } from 'react'
+import Link from 'next/link'
 import { motion, AnimatePresence } from 'framer-motion'
 import { NAV_ITEMS } from '@/app/lib/data'
 import SvgIcon from '@/app/components/ui/SvgIcon'
 import EnquireModal from '@/app/components/ui/EnquireModal'
+
+const MotionLink = motion.create(Link)
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
@@ -117,7 +120,7 @@ export default function Header() {
               overflowY: 'auto',
             }}>
               {NAV_ITEMS.map((item, i) => (
-                <motion.a
+                <MotionLink
                   key={item.href}
                   href={item.href}
                   onClick={() => setMenuOpen(false)}
@@ -137,7 +140,7 @@ export default function Header() {
                   onMouseLeave={e => (e.currentTarget.style.color = 'rgba(255,255,255,0.6)')}
                 >
                   {item.label}
-                </motion.a>
+                </MotionLink>
               ))}
             </nav>
 
