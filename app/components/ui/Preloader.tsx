@@ -57,6 +57,11 @@ export default function Preloader() {
       tagline: taglineRef.current,
     };
 
+    if (document.documentElement.dataset.preloaded) {
+      setDone(true);
+      return;
+    }
+
     if (Object.values(refs).some((el) => !el)) {
       setDone(true);
       return;
@@ -68,6 +73,9 @@ export default function Preloader() {
       refs as Parameters<typeof createPreloaderTimeline>[0],
       () => {
         document.body.style.overflow = "";
+        try {
+          sessionStorage.setItem("zg-preloaded", "1");
+        } catch {}
         setDone(true);
       },
     );
@@ -78,6 +86,7 @@ export default function Preloader() {
   return (
     <div
       ref={containerRef}
+      className="preloader-root"
       aria-label="Loading"
       role="status"
       style={{
@@ -292,6 +301,9 @@ export default function Preloader() {
       </div>
 
       <style>{`
+        html[data-preloaded] .preloader-root {
+          display: none;
+        }
         @media (max-width: 640px) {
           .preloader-zmark-scale {
             transform: scale(0.62);

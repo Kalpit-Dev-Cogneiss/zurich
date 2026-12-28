@@ -30,7 +30,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <link
         rel="preload"
         as="font"
@@ -71,6 +71,11 @@ gtag('config', '${GOOGLE_TAG_ID}');`}
             style={{ display: 'none', visibility: 'hidden' }}
           />
         </noscript>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if(sessionStorage.getItem('zg-preloaded'))document.documentElement.dataset.preloaded='1'}catch(e){}`,
+          }}
+        />
         <Preloader />
         <SmoothScroll />
         <ScrollToTop />

@@ -39,6 +39,7 @@ export interface ServiceData {
   ideaImageMobile?: string
   secondaryImage: string
   gallery: [string, string]
+  showcase?: string[]
   faq: FAQItem[]
   relatedPortfolioCategories: ProjectCategory[]
   marqueeKeywords: string[]
@@ -121,6 +122,14 @@ export const SERVICES: ServiceData[] = [
     ideaImageMobile: '/services/Naming&BrandIdentity_theidea_mobile.jpg',
     secondaryImage: '/images/Work Process_002.jpg',
     gallery: ['/services/visual-showcase-image/naming-brand-identity-1.jpg', '/services/visual-showcase-image/naming-brand-identity-2.jpg'],
+    showcase: [
+      '/services/visual-showcase-image/naming-brand-identity-showcase-1.jpg',
+      '/services/visual-showcase-image/naming-brand-identity-showcase-2.jpg',
+      '/services/visual-showcase-image/naming-brand-identity-showcase-3.jpg',
+      '/services/visual-showcase-image/naming-brand-identity-showcase-4.jpg',
+      '/services/visual-showcase-image/naming-brand-identity-showcase-5.jpg',
+      '/services/visual-showcase-image/naming-brand-identity-showcase-6.jpg',
+    ],
     faq: [
       { question: 'Do You Check Names Are Legally Available?', answer: 'We screen every shortlisted name for obvious trademark and local project-name clashes before it goes to you, though final legal clearance sits with your counsel.' },
       { question: 'Can You Redesign An Identity That Already Exists?', answer: 'Yes. We regularly sharpen or fully rebuild identities for projects that launched with a rushed or inconsistent mark.' },
@@ -165,6 +174,14 @@ export const SERVICES: ServiceData[] = [
     ideaImageMobile: '/services/Brochure Design_theidea_mobile.jpg',
     secondaryImage: '/images/Work Process_003.jpg',
     gallery: ['/services/visual-showcase-image/brochure-design-1.jpg', '/services/visual-showcase-image/brochure-design-2.jpg'],
+    showcase: [
+      '/services/visual-showcase-image/brochure-design-showcase-1.jpg',
+      '/services/visual-showcase-image/brochure-design-showcase-2.jpg',
+      '/services/visual-showcase-image/brochure-design-showcase-3.jpg',
+      '/services/visual-showcase-image/brochure-design-showcase-4.jpg',
+      '/services/visual-showcase-image/brochure-design-showcase-5.jpg',
+      '/services/visual-showcase-image/brochure-design-showcase-6.jpg',
+    ],
     faq: [
       { question: 'How Many Pages Is A Typical Project Brochure?', answer: 'Most run 16 to 32 pages depending on the number of unit types and amenities, though we have built single-fold leave-behinds and 60-page collector\'s editions too.' },
       { question: 'Do You Manage The Print Run As Well?', answer: 'Yes, we oversee paper selection, proofing and the press run with our print partners so the final brochure matches what was approved on screen.' },
@@ -209,6 +226,14 @@ export const SERVICES: ServiceData[] = [
     ideaImageMobile: '/services/Campaign Design_theidea_mobile.jpg',
     secondaryImage: '/images/Work Process_004.jpg',
     gallery: ['/services/visual-showcase-image/campaign-design-1.jpg', '/services/visual-showcase-image/campaign-design-2.jpg'],
+    showcase: [
+      '/services/visual-showcase-image/campaign-design-showcase-1.jpg',
+      '/services/visual-showcase-image/campaign-design-showcase-2.jpg',
+      '/services/visual-showcase-image/campaign-design-showcase-3.jpg',
+      '/services/visual-showcase-image/campaign-design-showcase-4.jpg',
+      '/services/visual-showcase-image/campaign-design-showcase-5.jpg',
+      '/services/visual-showcase-image/campaign-design-showcase-6.jpg',
+    ],
     faq: [
       { question: 'Do You Also Plan The Media Buy?', answer: 'We design and adapt the campaign across formats; for media planning and buying we work alongside your media agency or can recommend partners we trust.' },
       { question: 'Can A Campaign Be Phased Across Launch Stages?', answer: 'Yes, we typically plan a pre-launch teaser, a launch push and a possession or milestone phase, each with its own key message built on the same idea.' },
@@ -251,6 +276,14 @@ export const SERVICES: ServiceData[] = [
     heroImageMobile: '/services/360-project-branding-mobile.webp',
     secondaryImage: '/images/Work Process_005.jpg',
     gallery: ['/services/visual-showcase-image/360-project-branding-1.jpg', '/services/visual-showcase-image/360-project-branding-2.jpg'],
+    showcase: [
+      '/services/visual-showcase-image/360-project-branding-showcase-1.jpg',
+      '/services/visual-showcase-image/360-project-branding-showcase-2.jpg',
+      '/services/visual-showcase-image/360-project-branding-showcase-3.jpg',
+      '/services/visual-showcase-image/360-project-branding-showcase-4.jpg',
+      '/services/visual-showcase-image/360-project-branding-showcase-5.jpg',
+      '/services/visual-showcase-image/360-project-branding-showcase-6.jpg',
+    ],
     faq: [
       { question: 'What Counts As A Touchpoint Here?', answer: 'Anything a buyer sees or reads: hoardings, brochures, signage, sales office branding, reels, even the WhatsApp catalogue your sales team shares.' },
       { question: 'Can You Audit A Project That Is Already Mid-Launch?', answer: 'Yes, we run a consistency audit across existing touchpoints, flag the gaps, and bring everything back in line with one brief.' },

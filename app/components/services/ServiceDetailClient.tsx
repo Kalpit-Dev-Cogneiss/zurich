@@ -12,7 +12,6 @@ import type { ProjectData } from '@/app/lib/portfolioData'
 import { cdn } from '@/app/lib/cdn'
 
 /* Temporarily hidden sections — flip to true to restore. */
-const SHOW_VISUAL_SHOWCASE = false
 const SHOW_SELECTED_PROJECTS = false
 
 /* ─── shared animation helpers ─────────────────────────── */
@@ -645,9 +644,9 @@ export default function ServiceDetailClient({ service, prevService, nextService,
       )}
 
       {/* ══════════════════════════════════════════
-          06 · GALLERY — asymmetric parallax
+          06 · GALLERY
       ══════════════════════════════════════════ */}
-      {SHOW_VISUAL_SHOWCASE && (
+      {service.showcase && (
       <section className="svc-gallery" style={{ padding: '0 5.6rem 12rem' }}>
         <div style={{ maxWidth: 1300, margin: '0 auto' }}>
           <motion.span {...fadeUp()} style={{
@@ -657,13 +656,13 @@ export default function ServiceDetailClient({ service, prevService, nextService,
             Visual Showcase
           </motion.span>
 
-          <div className="svc-gallery-grid" style={{ display: 'grid', gridTemplateColumns: '1.55fr 1fr', gap: '1.4rem' }}>
-            <motion.div {...fadeIn()} style={{ borderRadius: '16px', overflow: 'hidden', minHeight: 560, border: '1px solid rgba(255,255,255,0.05)' }}>
-              <ParallaxImage src={cdn(service.gallery[0])} alt="Visual 1" strength={10} style={{ height: '100%' }} />
-            </motion.div>
-            <motion.div {...fadeIn(0.12)} style={{ borderRadius: '16px', overflow: 'hidden', minHeight: 560, border: '1px solid rgba(255,255,255,0.05)' }}>
-              <ParallaxImage src={cdn(service.gallery[1])} alt="Visual 2" strength={10} style={{ height: '100%' }} />
-            </motion.div>
+          <div className="svc-gallery-grid" style={{ display: 'grid', gridTemplateColumns: '1.333fr 0.897fr', gap: '1.4rem' }}>
+            {service.showcase.map((src, i) => (
+              <motion.div key={src} {...fadeIn(i % 2 ? 0.12 : 0)} style={{ aspectRatio: i % 2 ? '520 / 580' : '800 / 600', borderRadius: '16px', overflow: 'hidden', border: '1px solid rgba(255,255,255,0.05)' }}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img loading="lazy" src={cdn(src)} alt={`${service.title} showcase ${i + 1}`} style={{ display: 'block', width: '100%', height: '100%', objectFit: 'cover' }} />
+              </motion.div>
+            ))}
           </div>
         </div>
       </section>
