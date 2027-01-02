@@ -27,7 +27,6 @@ const SECTION_IDS = [
   'fitness',
   'services',
   'apartments',
-  'india-map',
   'penthouses',
 ]
 

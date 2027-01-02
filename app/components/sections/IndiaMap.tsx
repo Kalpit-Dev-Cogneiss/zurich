@@ -2,18 +2,42 @@
 import { useState, useEffect } from 'react'
 import India from '@react-map/india'
 
-// Cities with their approximate positions on the map (percentage based on actual geography)
 const CITIES = [
-  { name: 'Mumbai', state: 'Maharashtra', projects: 12, x: 16, y: 58 },
-  { name: 'Delhi', state: 'Delhi', projects: 8, x: 30.5, y: 26 },
-  { name: 'Bangalore', state: 'Karnataka', projects: 15, x: 31, y: 78 },
-  { name: 'Hyderabad', state: 'Telangana', projects: 10, x: 37, y: 62 },
-  { name: 'Chennai', state: 'Tamil Nadu', projects: 7, x: 41, y: 80 },
-  { name: 'Kolkata', state: 'West Bengal', projects: 6, x: 69, y: 46 },
-  { name: 'Pune', state: 'Maharashtra', projects: 9, x: 19, y: 59 },
-  { name: 'Ahmedabad', state: 'Gujarat', projects: 5, x: 17, y: 46 },
-  { name: 'Vadodara', state: 'Gujarat', projects: 4, x: 20, y: 50 },
-]
+  { name: 'Delhi', lat: 28.61, lon: 77.21, side: 'right' },
+  { name: 'Kota', lat: 25.21, lon: 75.86, side: 'right' },
+  { name: 'Guwahati', lat: 26.14, lon: 91.74, side: 'top' },
+  { name: 'Kolkata', lat: 22.57, lon: 88.36, side: 'right' },
+  { name: 'Bhubaneswar', lat: 20.3, lon: 85.82, side: 'right' },
+  { name: 'Raipur', lat: 21.25, lon: 81.63, side: 'top' },
+  { name: 'Kachchh', lat: 23.25, lon: 69.67, side: 'left' },
+  { name: 'Gandhidham', lat: 23.08, lon: 70.13, side: 'bottom' },
+  { name: 'Junagadh', lat: 21.52, lon: 70.46, side: 'left' },
+  { name: 'Ahmedabad', lat: 23.02, lon: 72.57, side: 'right', dy: -6 },
+  { name: 'Vadodara', lat: 22.31, lon: 73.18, side: 'right' },
+  { name: 'Ankleshwar', lat: 21.63, lon: 73.0, side: 'right', dy: 6 },
+  { name: 'Vapi', lat: 20.37, lon: 72.9, side: 'left' },
+  { name: 'Mumbai', lat: 19.08, lon: 72.88, side: 'left' },
+  { name: 'Aurangabad', lat: 19.88, lon: 75.34, side: 'right' },
+  { name: 'Pune', lat: 18.52, lon: 73.86, side: 'right' },
+  { name: 'Sangli', lat: 16.85, lon: 74.58, side: 'right' },
+  { name: 'Goa', lat: 15.49, lon: 73.83, side: 'left' },
+  { name: 'Hyderabad', lat: 17.39, lon: 78.49, side: 'right' },
+  { name: 'Bangalore', lat: 12.97, lon: 77.59, side: 'left' },
+  { name: 'Chennai', lat: 13.08, lon: 80.27, side: 'right' },
+  { name: 'Thrissur', lat: 10.53, lon: 76.21, side: 'left' },
+] as const
+
+const toMapPosition = (lat: number, lon: number) => ({
+  left: `${(lon - 68.16) * 3.419}%`,
+  top: `${95.64 - (lat - 8.08) * 3.3}%`,
+})
+
+const LABEL_POSITION = {
+  top: { bottom: '100%', left: '50%', transform: 'translateX(-50%)', marginBottom: 4 },
+  bottom: { top: '100%', left: '50%', transform: 'translateX(-50%)', marginTop: 4 },
+  left: { right: '100%', top: '50%', transform: 'translateY(-50%)', marginRight: 6 },
+  right: { left: '100%', top: '50%', transform: 'translateY(-50%)', marginLeft: 6 },
+} as const
 
 export default function IndiaMap() {
   const [activeCity, setActiveCity] = useState<string | null>(null)
@@ -21,6 +45,8 @@ export default function IndiaMap() {
   // responsiveness), so it's resized via its own `size` prop rather than
   // fought with CSS — keeps the percentage-based city markers aligned.
   const [mapSize, setMapSize] = useState(800)
+
+  const showAllLabels = mapSize === 800
 
   useEffect(() => {
     const update = () => {
@@ -106,8 +132,7 @@ export default function IndiaMap() {
                   key={city.name}
                   style={{
                     position: 'absolute',
-                    left: `${city.x}%`,
-                    top: `${city.y}%`,
+                    ...toMapPosition(city.lat, city.lon),
                     transform: 'translate(-50%, -50%)',
                     pointerEvents: 'auto',
                     zIndex: isActive ? 10 : 5,
@@ -119,8 +144,8 @@ export default function IndiaMap() {
                   {/* Dot Marker */}
                   <div
                     style={{
-                      width: isActive ? '16px' : '12px',
-                      height: isActive ? '16px' : '12px',
+                      width: isActive ? '12px' : '8px',
+                      height: isActive ? '12px' : '8px',
                       borderRadius: '50%',
                       background: isActive ? '#000' : '#fff',
                       border: '2px solid rgba(255,255,255,0.9)',
@@ -132,66 +157,30 @@ export default function IndiaMap() {
                     }}
                   />
 
-                  {/* City Label with Line */}
-                  <div
-                    style={{
-                      position: 'absolute',
-                      left: city.x > 50 ? 'auto' : '50%',
-                      right: city.x > 50 ? '50%' : 'auto',
-                      top: isActive ? '-55px' : '-45px',
-                      transform: city.x > 50 ? 'translateX(50%)' : 'translateX(-50%)',
-                      opacity: isActive ? 1 : 0.85,
-                      transition: 'all 0.3s ease',
-                      pointerEvents: 'none',
-                    }}
-                  >
-                    {/* Connecting Line */}
-                    <div
-                      style={{
-                        position: 'absolute',
-                        bottom: '-35px',
-                        left: '50%',
-                        width: '1px',
-                        height: '25px',
-                        background: isActive ? 'rgba(255,255,255,0.7)' : 'rgba(255,255,255,0.4)',
-                        transform: 'translateX(-50%)',
-                      }}
-                    />
-
-                    {/* Label Box */}
+                  {(showAllLabels || isActive) && (
                     <div
                       className="india-city-label"
                       style={{
-                        background: isActive ? '#fff' : 'rgba(0,0,0,0.95)',
-                        padding: '0.6rem 1.2rem',
-                        borderRadius: '6px',
-                        border: `1px solid ${isActive ? '#fff' : 'rgba(255,255,255,0.25)'}`,
+                        position: 'absolute',
+                        ...LABEL_POSITION[city.side],
+                        ...('dy' in city && { marginTop: city.dy }),
+                        background: isActive ? '#fff' : 'rgba(0,0,0,0.85)',
+                        color: isActive ? '#000' : '#fff',
+                        padding: '0.2rem 0.6rem',
+                        borderRadius: '4px',
+                        border: `1px solid ${isActive ? '#fff' : 'rgba(255,255,255,0.2)'}`,
+                        fontSize: '1.1rem',
+                        fontWeight: 600,
+                        letterSpacing: '0.03em',
+                        lineHeight: 1.3,
                         whiteSpace: 'nowrap',
-                        transition: 'all 0.3s ease',
-                        backdropFilter: 'blur(10px)',
+                        pointerEvents: 'none',
+                        transition: 'background 0.3s ease, color 0.3s ease',
                       }}
                     >
-                      <p
-                        style={{
-                          fontSize: '0.95rem',
-                          fontWeight: 600,
-                          letterSpacing: '0.05em',
-                          marginBottom: '0.2rem',
-                          color: isActive ? '#000' : '#fff',
-                        }}
-                      >
-                        {city.name}
-                      </p>
-                      {/* <p
-                        style={{
-                          fontSize: '0.75rem',
-                          color: 'rgba(255,255,255,0.8)',
-                        }}
-                      >
-                        {city.projects} Projects
-                      </p> */}
+                      {city.name}
                     </div>
-                  </div>
+                  )}
 
                   {/* Pulse Animation */}
                   {isActive && (
@@ -216,6 +205,20 @@ export default function IndiaMap() {
             })}
           </div>
         </div>
+
+        {!showAllLabels && (
+          <ul
+            style={{
+              display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '0.8rem 1.6rem',
+              listStyle: 'none', padding: 0, margin: 0,
+              fontSize: '1.3rem', color: 'rgba(255,255,255,0.7)',
+            }}
+          >
+            {CITIES.map((city) => (
+              <li key={city.name}>{city.name}</li>
+            ))}
+          </ul>
+        )}
       </div>
 
       {/* Pulse Animation Keyframes */}
@@ -235,21 +238,11 @@ export default function IndiaMap() {
           #india-map {
             padding: 6rem 2.4rem !important;
           }
-          #india-map > div > div:last-child {
-            grid-template-columns: 1fr !important;
-            gap: 2rem !important;
-          }
         }
 
         @media (max-width: 640px) {
           #india-map {
             padding: 6rem 2rem !important;
-          }
-          .india-city-label {
-            padding: 0.4rem 0.8rem !important;
-          }
-          .india-city-label p {
-            font-size: 0.75rem !important;
           }
         }
       `}</style>
